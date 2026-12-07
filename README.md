@@ -136,7 +136,7 @@ GitHub Actions run the shared [SciFY workflows](https://github.com/scify/.github
 - `security.yml` (on pull requests and weekly): `composer audit`, `npm audit`, the npm supply-chain settings and
   Gitleaks
 
-The `master` branch should require the check `ci / CI`; `dependabot_auto_merge.yml` relies on it.
+The `master` branch should require the check `ci / CI`; `dependabot-auto-merge.yml` relies on it.
 
 ## Releasing
 
