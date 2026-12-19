@@ -30,7 +30,7 @@
         "globals": "^17.13.0",
         "laravel-vite-plugin": "^2.1.0",
         "sass": "^1.104.1",
-        "vite": "^7.3.7"
+        "vite": "^7.3.8"
     },
     "dependencies": {
         "@sentry/browser": "^10.75.0",
