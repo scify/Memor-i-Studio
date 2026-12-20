@@ -10,8 +10,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Upgrade notes
 
-- Node.js 24.22.1 or newer (or 22.23.4+ / 26.12.1+) and npm 11.19.1 or newer are required to build the frontend.
-  `npm ci` and `npm run` refuse older versions (`engines` and `devEngines` in `package.json`).
+- Node.js 24.22.1+ or 26.12.1+ and npm 11.19.1 or newer are required to build the frontend. `npm ci` and `npm run`
+  refuse older versions (`engines` and `devEngines` in `package.json`). Node.js 22 is not supported: it ships npm 10.
+- Development needs Composer 2.11 or newer (`require-dev`), and DDEV 1.25.6 or newer, which installs it. Older
+  Composer versions refuse `composer install`. The server runs `composer install --no-dev`, which skips this check.
 
 ### Security
 
@@ -21,7 +23,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
+- Composer waits 7 days before it installs a new package release (`config.policy.cooldown` in `composer.json`), and
+  `composer audit` fails on abandoned packages. `minimum-stability` is `stable`.
+- Dependabot opens version updates for the GitHub Actions pins in one grouped PR, after a 7-day cooldown.
+
 - `AGENTS.md` with guidance for AI coding agents; `CLAUDE.md` imports it.
+
+### Changed
+
+- The CI and security workflows call `scify/.github` v0.4.0 by commit SHA.
 
 ## [3.0.0] - 2026-10-20
 

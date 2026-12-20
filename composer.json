@@ -20,6 +20,7 @@
         "symfony/mailgun-mailer": "^6.2"
     },
     "require-dev": {
+        "composer": "^2.11",
         "barryvdh/laravel-debugbar": "^3.15",
         "filp/whoops": "~2.18",
         "larastan/larastan": "^3",
@@ -101,6 +102,15 @@
         "sort-packages": true,
         "allow-plugins": {
             "php-http/discovery": true
+        },
+        "policy": {
+            "cooldown": {
+                "period": "7 days"
+            },
+            "abandoned": {
+                "audit": "fail"
+            }
         }
-    }
+    },
+    "minimum-stability": "stable"
 }
