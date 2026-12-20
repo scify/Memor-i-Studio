@@ -20,6 +20,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Node.js 24.22.1 in `.nvmrc` and DDEV (CVE-2026-111497, CVE-2026-105483, CVE-2026-106069, CVE-2026-105482).
 - Laravel 12.70.1, now the minimum (`^12.70.1`): Mail Markdown did not escape inline Markdown in user input
   (laravel/framework #61755, #62027).
+- Updated `laravel/framework` (12.77.0), `masterminds/html5` (2.13.0) and `laravel/pint` (1.32.3) to versions with
+  security fixes.
 
 ### Added
 
