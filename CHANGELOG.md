@@ -10,8 +10,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Upgrade notes
 
-- Node.js 24.22.1 or newer (or 22.23.4+ / 26.12.1+) and npm 11.19.1 or newer are required to build the frontend.
-  `npm ci` and `npm run` refuse older versions (`engines` and `devEngines` in `package.json`).
+- Node.js 24.22.1+ or 26.12.1+ and npm 11.19.1 or newer are required to build the frontend. `npm ci` and `npm run`
+  refuse older versions (`engines` and `devEngines` in `package.json`). Node.js 22 is not supported: it ships npm 10.
 - Development needs Composer 2.11 or newer (`require-dev`), and DDEV 1.25.6 or newer, which installs it. Older
   Composer versions refuse `composer install`. The server runs `composer install --no-dev`, which skips this check.
 
