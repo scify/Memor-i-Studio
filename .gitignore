@@ -70,3 +70,6 @@ storage/logs
 .cursorignorerules
 /.phpunit.cache
 /coverage
+
+# Written by a deploy that copies no .git (see config/app.php)
+/REVISION

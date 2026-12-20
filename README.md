@@ -142,7 +142,8 @@ The `master` branch should require the check `ci / CI`; `dependabot-auto-merge.y
 
 Releases follow [Semantic Versioning](https://semver.org/): increase the **major** version for changes that break
 users or deployments without a migration path, the **minor** version for new features and compatible changes, and the
-**patch** version for bug fixes only. The version is defined only in `package.json`; the app shows it in the footer.
+**patch** version for bug fixes only. The version is defined only in `package.json`; the footer shows it, with the
+short hash of the deployed commit.
 Releases are tagged `vX.Y.Z`. All changes are recorded in [CHANGELOG.md](CHANGELOG.md).
 
 Changes reach `master` through pull requests with a passing `ci / CI` check, so a release goes through a pull request

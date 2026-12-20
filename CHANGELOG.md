@@ -25,6 +25,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
+- The footer shows the short hash of the deployed commit next to the version, for example `version 3.0.0 (abc1234)`.
+  The app reads it from `.git`, or from a `REVISION` file when a deploy writes one.
 - Composer waits 7 days before it installs a new package release (`config.policy.cooldown` in `composer.json`), and
   `composer audit` fails on abandoned packages. `minimum-stability` is `stable`.
 - Dependabot opens version updates for the GitHub Actions pins in one grouped PR, after a 7-day cooldown.
