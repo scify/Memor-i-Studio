@@ -25,6 +25,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - Composer waits 7 days before it installs a new package release (`config.policy.cooldown` in `composer.json`), and
   `composer audit` fails on abandoned packages. `minimum-stability` is `stable`.
+- Dependabot opens version updates for the GitHub Actions pins in one grouped PR, after a 7-day cooldown.
 
 - `AGENTS.md` with guidance for AI coding agents; `CLAUDE.md` imports it.
 

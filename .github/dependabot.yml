@@ -1,14 +1,16 @@
 # Dependabot configuration — https://docs.github.com/code-security/dependabot
 #
-# Strategy: security updates only.
+# Strategy: security updates only, except GitHub Actions (version updates, see
+# the github-actions block).
 #   - `open-pull-requests-limit: 0` disables scheduled version updates for
-#     each ecosystem. Security (advisory-driven) PRs are not subject to this
+#     the Composer and npm ecosystems. Security (advisory-driven) PRs are not subject to this
 #     limit, so this file only customises how those PRs look.
 #   - Security PRs per ecosystem are grouped into a single PR
 #   - No `ignore` block: a security fix that exists only in a new major must
 #     still be proposed. The auto-merge workflow leaves majors to manual review.
-#   - No `cooldown`: it applies to version updates only, security updates
-#     bypass it
+#   - No `cooldown` for Composer and npm: it applies to version updates
+#     only, security updates bypass it. New releases wait through the install
+#     policies: `policy.cooldown` in composer.json and `min-release-age` in .npmrc
 #   - `schedule` is required by the schema but produces no PRs at limit 0
 #
 # Security updates also require "Dependabot security updates" to be enabled
@@ -113,7 +115,11 @@ updates:
           day: monday
           time: '06:00'
           timezone: Etc/UTC
-      open-pull-requests-limit: 0
+      # Version updates move the SHA pins of the shared workflows and actions to
+      # new releases, in one grouped PR. Without them the pins never move.
+      open-pull-requests-limit: 5
+      cooldown:
+          default-days: 7
       # No `versioning-strategy`: actions have no manifest constraint.
       labels:
           - dependencies
@@ -121,6 +127,10 @@ updates:
       # No `commit-message`: this ecosystem has no development dependencies,
       # so `prefix-development` is not supported, and no prefix was wanted.
       groups:
+          github-actions:
+              applies-to: version-updates
+              patterns:
+                  - '*'
           github-actions-security:
               applies-to: security-updates
               patterns:
