@@ -28,6 +28,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - `AGENTS.md` with guidance for AI coding agents; `CLAUDE.md` imports it.
 
+### Changed
+
+- The CI and security workflows call `scify/.github` v0.4.0 by commit SHA.
+
 ## [3.0.0] - 2026-10-20
 
 ### Upgrade notes
