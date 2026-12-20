@@ -53,7 +53,7 @@
                                 <p style="margin: 0">Created by <a href="https://www.scify.gr/site/en/">SciFY</a>
                                     @ {{ now()->year }}
                                 </p>
-                                <p>version <b>{{ config('app.version') }}</b></p>
+                                <p>version <b>{{ config('app.version') }}</b>@if (config('app.commit')) ({{ config('app.commit') }})@endif</p>
                             </div>
                         </div>
                         <div class="col-md-6 col-sm-6" style="margin-left: auto; margin-right: 0;">

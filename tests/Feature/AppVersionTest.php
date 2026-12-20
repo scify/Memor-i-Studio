@@ -14,8 +14,16 @@ class AppVersionTest extends TestCase {
         $this->assertSame($this->packageVersion(), config('app.version'));
     }
 
-    public function test_the_footer_shows_the_app_version(): void {
-        $this->get('/')->assertOk()->assertSee('version <b>' . $this->packageVersion() . '</b>', false);
+    public function test_the_footer_shows_the_app_version_and_the_deployed_commit(): void {
+        config(['app.commit' => 'abc1234']);
+
+        $this->get('/')->assertOk()->assertSee('version <b>' . $this->packageVersion() . '</b> (abc1234)</p>', false);
+    }
+
+    public function test_the_footer_shows_no_commit_when_it_is_unknown(): void {
+        config(['app.commit' => null]);
+
+        $this->get('/')->assertOk()->assertSee('version <b>' . $this->packageVersion() . '</b></p>', false);
     }
 
     private function packageVersion(): string {
